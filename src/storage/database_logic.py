@@ -1,9 +1,8 @@
 import sqlite3
 import src.common.errors as errors
-import time
 
 #Create database
-def create_database(database_name):
+def create_database(database_name: str):
     try:
         with sqlite3.connect(database_name):
             return True
@@ -11,12 +10,12 @@ def create_database(database_name):
         raise errors.DatabaseError(f"Could not open database") from sql_error
 
 
-def create_table(table_name: str, columns: dict, database_name: str) -> True:
-    if not isinstance(columns, dict):
+def create_table(table_name: str, columns: dict[str, str], database_name: str) -> bool:
+    if not isinstance(columns, dict): # type: ignore
         raise errors.WrongDataTypeDict("Columns must be a Dictionary.")
 
     try:
-        columns_sql = []
+        columns_sql: list[str] = []
         for column_name, column_definition in columns.items():
             columns_sql.append(f"{column_name} {column_definition}")
 
